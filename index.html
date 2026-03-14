@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tower — Standoff2</title>
+
+<style>
+
+body{
+margin:0;
+background:#0b0f14;
+color:white;
+font-family:Arial;
+}
+
+/* HEADER */
+
+header{
+background:#121821;
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #1f2a36;
+}
+
+.logo{
+font-size:24px;
+color:#ff8c00;
+font-weight:bold;
+}
+
+/* MENU */
+
+nav{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+nav button{
+
+background:#1a2430;
+color:white;
+border:none;
+padding:10px 16px;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+transition:0.2s;
+
+}
+
+nav button:hover{
+background:#ff8c00;
+}
+
+/* CONTENT */
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+
+background:#141b24;
+padding:15px;
+border-radius:8px;
+margin-bottom:10px;
+border:1px solid #1f2a36;
+
+}
+
+.card:hover{
+border:1px solid #ff8c00;
+}
+
+/* MATCH */
+
+.match{
+display:flex;
+justify-content:space-between;
+}
+
+/* PAGE */
+
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+/* MOBILE */
+
+@media (max-width:600px){
+
+header{
+flex-direction:column;
+gap:10px;
+}
+
+nav{
+justify-content:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Tower</div>
+
+<nav>
+
+<button onclick="openPage('news')">Новости</button>
+<button onclick="openPage('matches')">Матчи</button>
+<button onclick="openPage('results')">Результаты</button>
+<button onclick="openPage('teams')">Команды</button>
+<button onclick="openPage('ranking')">Рейтинг</button>
+
+</nav>
+
+</header>
+
+<div class="container">
+
+<!-- NEWS -->
+
+<div id="news" class="page active">
+
+<h2>Новости</h2>
+
+<div class="card">
+Анонсирован турнир Tower Masters по Standoff2
+</div>
+
+<div class="card">
+Team Spirit победили Falcons со счётом 2-0
+</div>
+
+<div class="card">
+Falcons готовят стратегию на следующий матч
+</div>
+
+</div>
+
+<!-- MATCHES -->
+
+<div id="matches" class="page">
+
+<h2>Ближайшие матчи</h2>
+
+<div class="card match">
+<div>Team Spirit</div>
+<div>vs</div>
+<div>Falcons</div>
+</div>
+
+<div class="card">
+Время: 18:00
+</div>
+
+</div>
+
+<!-- RESULTS -->
+
+<div id="results" class="page">
+
+<h2>Результаты</h2>
+
+<div class="card">
+Team Spirit 2 — 0 Falcons
+</div>
+
+<div class="card">
+Falcons 1 — 2 Team Spirit
+</div>
+
+</div>
+
+<!-- TEAMS -->
+
+<div id="teams" class="page">
+
+<h2>Команды</h2>
+
+<div class="card">
+Team Spirit
+</div>
+
+<div class="card">
+Falcons
+</div>
+
+</div>
+
+<!-- RANKING -->
+
+<div id="ranking" class="page">
+
+<h2>Рейтинг команд</h2>
+
+<div class="card">
+1️⃣ Team Spirit
+</div>
+
+<div class="card">
+2️⃣ Falcons
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openPage(page){
+
+let pages=document.querySelectorAll(".page");
+
+pages.forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById(page).classList.add("active");
+
+}
+
+</script>
+
+</body>
+
+</html>
